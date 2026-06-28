@@ -1,0 +1,11 @@
+doctor_id,name,specialty,clinic_id,available_hours,symptoms
+D01,Nguyen Van An,Noi tong quat,C01,07:00-12:00|13:00-17:00,sot|ho|dau bung|met moi
+D02,Tran Thi Bich,San phu khoa,C05,08:00-12:00|14:00-17:30,thai san|kinh nguyet|viem nhiem
+D03,Le Van Cuong,Nhi khoa,C04,07:30-11:30|13:30-16:30,tre em|sot cao|ho dai ngay
+D04,Pham Thi Dung,Da lieu,C01,08:30-12:30|13:30-17:30,phat ban|ngua|mun trung ca
+D05,Hoang Van Em,Tai Mui Hong,C03,08:00-12:00|13:00-17:00,viem hong|nghet mui|dau tai
+D06,Nguyen Thi Phuong,Noi tim mach,C02,07:30-11:30|14:00-18:00,tim dap nhanh|tuc nguc|kho tho
+D07,Trinh Van Giap,Chinh hinh,C05,09:00-12:00|14:00-18:00,dau xuong|trat khop|te bao
+D08,Bui Thi Hanh,Mat,C03,08:00-12:00|13:30-17:00,mo mat|nhin mo|dau mat
+D09,Vu Van I,Rang Ham Mat,C02,07:30-11:30|13:00-16:30,dau rang|sang lung|chay mau
+D10,Ly Thi Kieu,Dinh duong,C04,08:30-12:30|13:30-17:30,sut can|bieng an|tieu duong

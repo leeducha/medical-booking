@@ -1,0 +1,6 @@
+clinic_id,name,address,lat,lon,phone,working_hours
+C01,PKĐK Quang Trung,"123 Quang Trung, Ha Dong, Ha Noi",20.9714,105.7642,0243356789,07:00-19:00
+C02,PKĐK Ha Dong,"45 Nguyen Van Loc, Ha Dong, Ha Noi",20.9725,105.7635,0243388776,07:30-20:00
+C03,PK Tai Mui Hong,"78 Le Loi, Ha Dong, Ha Noi",20.9698,105.7660,0243344556,08:00-17:00
+C04,PK Nhi Dong,"12 Tran Phu, Ha Dong, Ha Noi",20.9732,105.7618,0243377889,07:00-18:30
+C05,PK Phu San,"56 Le Trong Tan, Ha Dong, Ha Noi",20.9701,105.7675,0243399001,08:30-20:30
