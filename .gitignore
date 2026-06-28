@@ -1,6 +1,7 @@
+.env.example.txt
+.env
+*.json
+!data/*.csv
 token.pickle
 *.pyc
 __pycache__/
-.env
-serviceAccountKey.json
-credentials.json

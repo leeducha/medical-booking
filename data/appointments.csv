@@ -1,1 +1,2 @@
 appt_id,patient_name,patient_email,doctor_id,clinic_id,date,time_slot,symptom,status,created_at
+APT20260629001851,lê đức hà,leducha06@gmail.com,D01,C01,2026-07-05,09:00-10:00,sot,confirmed,2026-06-29T00:18:51.306528
