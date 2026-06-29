@@ -1,11 +1,31 @@
 doctor_id,name,specialty,clinic_id,available_hours,symptoms
-D01,Nguyen Van An,Noi tong quat,C01,07:00-12:00|13:00-17:00,sot|ho|dau bung|met moi
-D02,Tran Thi Bich,San phu khoa,C05,08:00-12:00|14:00-17:30,thai san|kinh nguyet|viem nhiem
-D03,Le Van Cuong,Nhi khoa,C04,07:30-11:30|13:30-16:30,tre em|sot cao|ho dai ngay
-D04,Pham Thi Dung,Da lieu,C01,08:30-12:30|13:30-17:30,phat ban|ngua|mun trung ca
-D05,Hoang Van Em,Tai Mui Hong,C03,08:00-12:00|13:00-17:00,viem hong|nghet mui|dau tai
-D06,Nguyen Thi Phuong,Noi tim mach,C02,07:30-11:30|14:00-18:00,tim dap nhanh|tuc nguc|kho tho
-D07,Trinh Van Giap,Chinh hinh,C05,09:00-12:00|14:00-18:00,dau xuong|trat khop|te bao
-D08,Bui Thi Hanh,Mat,C03,08:00-12:00|13:30-17:00,mo mat|nhin mo|dau mat
-D09,Vu Van I,Rang Ham Mat,C02,07:30-11:30|13:00-16:30,dau rang|sang lung|chay mau
-D10,Ly Thi Kieu,Dinh duong,C04,08:30-12:30|13:30-17:30,sut can|bieng an|tieu duong
+D01,Nguyen Van An,Noi tong quat,C01,07:00-12:00|13:00-17:00,sot|ho|dau bung|met moi|dau dau
+D02,Tran Thi Bich,San phu khoa,C05,08:00-12:00|14:00-17:30,thai san|kinh nguyet|viem nhiem|dau bung duoi
+D03,Le Van Cuong,Nhi khoa,C04,07:30-11:30|13:30-16:30,tre em|sot cao|ho dai ngay|tieu chay|nôn
+D04,Pham Thi Dung,Da lieu,C01,08:30-12:30|13:30-17:30,phat ban|ngua|mun trung ca|vim lang|nấm da
+D05,Hoang Van Em,Tai Mui Hong,C03,08:00-12:00|13:00-17:00,viem hong|nghet mui|dau tai|chay nuoc mui|ho khan
+D06,Nguyen Thi Phuong,Noi tim mach,C02,07:30-11:30|14:00-18:00,tim dap nhanh|tuc nguc|kho tho|huyet ap cao|moi met
+D07,Trinh Van Giap,Chinh hinh,C05,09:00-12:00|14:00-18:00,dau xuong|trat khop|te bao|gay xuong|thoat vi dia dem
+D08,Bui Thi Hanh,Mat,C03,08:00-12:00|13:30-17:00,mo mat|nhin mo|dau mat|cận thị|viễn thị|loạn thị
+D09,Vu Van I,Rang Ham Mat,C02,07:30-11:30|13:00-16:30,dau rang|sang lung|chay mau|hôi mieng|rung rang
+D10,Ly Thi Kieu,Dinh duong,C04,08:30-12:30|13:30-17:30,sut can|bieng an|tieu duong|beo phi|tiep thu kem
+D11,Nguyen Van Minh,Noi tong quat,C01,07:00-12:00|13:00-17:00,dau bung|nôn|buon non|kho tieu|dao bong
+D12,Tran Thi Lan,San phu khoa,C05,08:00-12:00|14:00-17:30,thai san|ra mau|dau bung duoi|rối loạn kinh nguyet|vô sinh
+D13,Pham Van Hung,Nhi khoa,C04,07:30-11:30|13:30-16:30,sot cao|ho|kho tho|viem phoi|tiep xuc
+D14,Nguyen Thi Huong,Da lieu,C01,08:30-12:30|13:30-17:30,vay nen|mun|lang den|sẹo|rung toc
+D15,Le Van Tai,Tai Mui Hong,C03,08:00-12:00|13:00-17:00,viem xoang|di ung|nghet mui|mất mui|chay mau cam
+D16,Tran Van Phuoc,Noi tim mach,C02,07:30-11:30|14:00-18:00,nhoi mau co tim|suy tim|rung nhi|nhịp tim cham|phu chan
+D17,Nguyen Thi Hoa,Chinh hinh,C05,09:00-12:00|14:00-18:00,dau lung|dau co|dau khop|te chat|biến dang cot song
+D18,Le Van Khanh,Mat,C03,08:00-12:00|13:30-17:00,đau mắt đỏ|chảy nước mắt|mộng thịt|quang họng|tăng nhãn áp
+D19,Tran Thi Nhung,Rang Ham Mat,C02,07:30-11:30|13:00-16:30,sau rang|nhô rang|nieng rang|tram rang|lay tuỷ
+D20,Nguyen Van Phong,Dinh duong,C04,08:30-12:30|13:30-17:30,thieu nang|chan an|sut can|danh rang|rung toc
+D21,Pham Thi Ngoc,Noi tong quat,C01,07:00-12:00|13:00-17:00,sot|ho|dau bung|tieu chay|met moi|chan an
+D22,Tran Van Nam,San phu khoa,C05,08:00-12:00|14:00-17:30,u xơ|nang buồng trứng|viêm vùng chậu|khí hư|ngứa vùng kín
+D23,Nguyen Thi Quynh,Nhi khoa,C04,07:30-11:30|13:30-16:30,sot xuat huyet|tay chan mieng|ho gà|thuỷ đậu|sởi
+D24,Le Van Thanh,Da lieu,C01,08:30-12:30|13:30-17:30,chàm|vảy nến|mụn cóc|nấm chân|hôi nách
+D25,Hoang Thi Mai,Tai Mui Hong,C03,08:00-12:00|13:00-17:00,viêm thanh quản|mất tiếng|ho ra máu|họng có dị vật|khàn tiếng
+D26,Nguyen Van Tuan,Noi tim mach,C02,07:30-11:30|14:00-18:00,dau nguc|kho tho|huyet ap thap|thiếu máu|suy tim
+D27,Tran Thi Thu,Chinh hinh,C05,09:00-12:00|14:00-18:00,gay chan|gay tay|trat chan|bong gan|gay xuong sườn
+D28,Pham Van Long,Mat,C03,08:00-12:00|13:30-17:00,cận thị nặng|nhược thị|lác mắt|sung mi|chắp
+D29,Nguyen Thi Van,Rang Ham Mat,C02,07:30-11:30|13:00-16:30,sau rang ham|mất rang|chỉnh nha|nhổ rang khôn|viêm nướu
+D30,Le Van Quang,Dinh duong,C04,08:30-12:30|13:30-17:30,suy dinh dưỡng|thiếu vitamin|thiếu sắt|phục hồi sau bệnh|ăn kiêng
