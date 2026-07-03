@@ -1,9 +1,9 @@
 clinic_id,name,address,lat,lon,phone,working_hours
-C01,PKĐK Quang Trung,"123 Quang Trung, Ha Dong, Ha Noi",20.9714,105.7642,0243356789,07:00-19:00
-C02,PKĐK Ha Dong,"45 Nguyen Van Loc, Ha Dong, Ha Noi",20.9725,105.7635,0243388776,07:30-20:00
-C03,PK Tai Mui Hong,"78 Le Loi, Ha Dong, Ha Noi",20.9698,105.7660,0243344556,08:00-17:00
-C04,PK Nhi Dong,"12 Tran Phu, Ha Dong, Ha Noi",20.9732,105.7618,0243377889,07:00-18:30
-C05,PK Phu San,"56 Le Trong Tan, Ha Dong, Ha Noi",20.9701,105.7675,0243399001,08:30-20:30
-C06,PK Da Khoa Xa La,"234 Xa La, Ha Dong, Ha Noi",20.9690,105.7690,0243123456,07:00-19:00
-C07,PK Yen Nghia,"15 Yen Nghia, Ha Dong, Ha Noi",20.9705,105.7610,0243654321,08:00-18:00
-C08,PK Van Quan,"89 Van Quan, Ha Dong, Ha Noi",20.9740,105.7645,0243789012,07:30-20:00
+C01,Phòng Khám Đa Khoa Quang Trung,"123 Quang Trung, Hà Đông, Hà Nội",20.9714,105.7642,0243356789,07:00-19:00
+C02,Phòng Khám Đa Khoa Hà Đông,"45 Nguyễn Văn Lộc, Hà Đông, Hà Nội",20.9725,105.7635,0243388776,07:30-20:00
+C03,Phòng Khám Tai Mũi Họng,"78 Lê Lợi, Hà Đông, Hà Nội",20.9698,105.7660,0243344556,08:00-17:00
+C04,Phòng Khám Nhi Đồng,"12 Trần Phú, Hà Đông, Hà Nội",20.9732,105.7618,0243377889,07:00-18:30
+C05,Phòng Khám Phụ Sản,"56 Lê Trọng Tấn, Hà Đông, Hà Nội",20.9701,105.7675,0243399001,08:30-20:30
+C06,Phòng Khám Đa Khoa Xa La,"234 Xa La, Hà Đông, Hà Nội",20.9690,105.7690,0243123456,07:00-19:00
+C07,Phòng Khám Yên Nghĩa,"15 Yên Nghĩa, Hà Đông, Hà Nội",20.9705,105.7610,0243654321,08:00-18:00
+C08,Phòng Khám Vân Quan,"89 Vân Quan, Hà Đông, Hà Nội",20.9740,105.7645,0243789012,07:30-20:00

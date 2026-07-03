@@ -1,0 +1,39 @@
+doctor_id,name,specialty,clinic_id,available_hours,symptoms
+D01,Nguyễn Văn An,Nội tổng quát,C01,07:00-12:00|13:00-17:00,sốt|ho|đau bụng|mệt mỏi|đau đầu|chán ăn|khó tiêu|chóng mặt
+D11,Nguyễn Văn Minh,Nội tổng quát,C01,07:00-12:00|13:00-17:00,đau bụng|nôn|buồn nôn|khó tiêu|ợ chua|sỏi mật|viêm dạ dày|loét dạ dày
+D21,Phạm Thị Ngọc,Nội tổng quát,C06,07:00-12:00|13:00-17:00,sốt|ho|đau bụng|tiêu chảy|mệt mỏi|chán ăn|sỏi thận|viêm thận
+D02,Trần Thị Bích,Sản phụ khoa,C05,08:00-12:00|14:00-17:30,thai sản|kinh nguyệt|viêm nhiễm|đau bụng dưới|ra máu|vô sinh|u xơ tử cung
+D12,Trần Thị Lan,Sản phụ khoa,C05,08:00-12:00|14:00-17:30,thai sản|ra máu|đau bụng dưới|rối loạn kinh nguyệt|vô sinh|u xơ tử cung|nang buồng trứng|viêm vùng chậu
+D22,Trần Văn Nam,Sản phụ khoa,C06,08:00-12:00|14:00-17:30,u xơ|nang buồng trứng|viêm vùng chậu|khí hư|ngứa vùng kín|kinh nguyệt không đều|đau bụng dưới
+D03,Lê Văn Cường,Nhi khoa,C04,07:30-11:30|13:30-16:30,trẻ em|sốt cao|ho dai ngày|tiêu chảy|nôn|sốt xuất huyết|thủy đậu|sởi
+D13,Phạm Văn Hưng,Nhi khoa,C04,07:30-11:30|13:30-16:30,sốt cao|ho|khó thở|viêm phổi|tiếp xúc|tay chân miệng|ho gà|thủy đậu|sởi
+D23,Phạm Thị Quỳnh,Nhi khoa,C06,07:30-11:30|13:30-16:30,sốt xuất huyết|tay chân miệng|ho gà|thủy đậu|sởi|sốt cao|ho dai ngày|tiêu chảy
+D04,Phạm Thị Dung,Da liễu,C01,08:30-12:30|13:30-17:30,phát ban|ngứa|mụn trứng cá|vảy nến|nấm da|chàm|mụn cóc
+D14,Nguyễn Thị Hương,Da liễu,C01,08:30-12:30|13:30-17:30,vảy nến|mụn|lang den|sẹo|rụng tóc|chàm|nấm chân|hôi nách|mụn cóc
+D24,Lê Văn Thành,Da liễu,C06,08:30-12:30|13:30-17:30,chàm|vảy nến|mụn cóc|nấm chân|hôi nách|phát ban|ngứa|mụn trứng cá
+D05,Hoàng Văn Em,Tai Mũi Họng,C03,08:00-12:00|13:00-17:00,viêm họng|nghẹt mũi|đau tai|chảy nước mũi|ho khan|viêm xoang|dị ứng|mất tiếng
+D15,Lê Văn Tài,Tai Mũi Họng,C03,08:00-12:00|13:00-17:00,viêm xoang|dị ứng|nghẹt mũi|mất mũi|chảy máu cam|viêm thanh quản|mất tiếng|ho ra máu
+D25,Hoàng Thị Mai,Tai Mũi Họng,C06,08:00-12:00|13:00-17:00,viêm thanh quản|mất tiếng|ho ra máu|họng có dị vật|khàn tiếng|viêm họng|nghẹt mũi|đau tai
+D06,Nguyễn Thị Phương,Nội tim mạch,C02,07:30-11:30|14:00-18:00,tim đập nhanh|tức ngực|khó thở|huyết áp cao|mệt mỏi|nhồi máu cơ tim|suy tim|rung nhĩ
+D16,Trần Văn Phước,Nội tim mạch,C02,07:30-11:30|14:00-18:00,nhồi máu cơ tim|suy tim|rung nhĩ|nhịp tim chậm|phù chân|huyết áp thấp|thiếu máu
+D26,Nguyễn Văn Tuấn,Nội tim mạch,C06,07:30-11:30|14:00-18:00,đau ngực|khó thở|huyết áp thấp|thiếu máu|suy tim|tim đập nhanh|tức ngực|mệt mỏi
+D07,Trịnh Văn Giáp,Chỉnh hình,C05,09:00-12:00|14:00-18:00,đau xương|trật khớp|tê bào|gãy xương|thoát vị đĩa đệm|đau lưng|đau cơ
+D17,Nguyễn Thị Hoa,Chỉnh hình,C05,09:00-12:00|14:00-18:00,đau lưng|đau cơ|đau khớp|tê chân|biến dạng cột sống|gãy chân|gãy tay|trật chân
+D27,Trần Thị Thu,Chỉnh hình,C06,09:00-12:00|14:00-18:00,gãy chân|gãy tay|trật chân|bong gân|gãy xương sườn|đau xương|trật khớp|tê bào
+D08,Bùi Thị Hạnh,Mắt,C03,08:00-12:00|13:30-17:00,mờ mắt|nhìn mờ|đau mắt|cận thị|viễn thị|loạn thị|đau mắt đỏ|chảy nước mắt|tăng nhãn áp
+D18,Lê Văn Khánh,Mắt,C03,08:00-12:00|13:30-17:00,đau mắt đỏ|chảy nước mắt|mộng thịt|quáng gà|tăng nhãn áp|cận thị nặng|nhược thị|lác mắt
+D28,Phạm Văn Long,Mắt,C06,08:00-12:00|13:30-17:00,cận thị nặng|nhược thị|lác mắt|sụp mí|chắp|mờ mắt|nhìn mờ|đau mắt
+D09,Vũ Văn I,Răng Hàm Mặt,C02,07:30-11:30|13:00-16:30,đau răng|sưng lợi|chảy máu|hôi miệng|rung răng|sâu răng|nhổ răng|niềng răng
+D19,Trần Thị Nhung,Răng Hàm Mặt,C02,07:30-11:30|13:00-16:30,sâu răng|nhổ răng|niềng răng|trám răng|lấy tủy|sâu răng hàm|mất răng|chỉnh nha
+D29,Nguyễn Thị Vân,Răng Hàm Mặt,C06,07:30-11:30|13:00-16:30,sâu răng hàm|mất răng|chỉnh nha|nhổ răng khôn|viêm nướu|đau răng|sưng lợi|chảy máu
+D10,Lý Thị Kiều,Dinh dưỡng,C04,08:30-12:30|13:30-17:30,sụt cân|biếng ăn|tiểu đường|béo phì|tiếp thu kém|thiếu năng|thiếu vitamin|thiếu sắt
+D20,Nguyễn Văn Phong,Dinh dưỡng,C04,08:30-12:30|13:30-17:30,thiếu năng|chán ăn|sụt cân|đánh răng|rụng tóc|suy dinh dưỡng|thiếu vitamin|thiếu sắt
+D30,Lê Văn Quang,Dinh dưỡng,C06,08:30-12:30|13:30-17:30,suy dinh dưỡng|thiếu vitamin|thiếu sắt|phục hồi sau bệnh|ăn kiêng|sụt cân|biếng ăn|tiểu đường
+D31,Nguyễn Thị Lan Anh,Nội tổng quát,C07,07:00-12:00|13:00-17:00,sốt|ho|đau bụng|mệt mỏi|đau đầu|chán ăn
+D32,Trần Văn Bình,Nhi khoa,C07,07:30-11:30|13:30-16:30,trẻ em|sốt cao|ho|tiêu chảy|nôn|sốt xuất huyết
+D33,Lê Thị Cúc,Sản phụ khoa,C07,08:00-12:00|14:00-17:30,thai sản|kinh nguyệt|đau bụng dưới|ra máu|vô sinh
+D34,Phạm Văn Dũng,Nội tim mạch,C08,07:30-11:30|14:00-18:00,tim đập nhanh|tức ngực|khó thở|huyết áp cao|mệt mỏi
+D35,Hoàng Thị Hạnh,Tai Mũi Họng,C08,08:00-12:00|13:00-17:00,viêm họng|nghẹt mũi|đau tai|chảy nước mũi|ho khan|viêm xoang
+D36,Vũ Văn Lợi,Chỉnh hình,C08,09:00-12:00|14:00-18:00,đau xương|trật khớp|đau lưng|đau cơ|gãy xương
+D37,Nguyễn Thị Mai,Mắt,C08,08:00-12:00|13:30-17:00,mờ mắt|nhìn mờ|đau mắt|cận thị|viễn thị|loạn thị
+D38,Lý Văn Phúc,Răng Hàm Mặt,C08,07:30-11:30|13:00-16:30,đau răng|sưng lợi|chảy máu|sâu răng|nhổ răng

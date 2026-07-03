@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 # FLASK_APP = app.py
-# MEDICAL BOOKING SYSTEM - FIREBASE + SMTP + OPENSTREETMAP + 30 BÁC SĨ
-# HIỂN THỊ BÁC SĨ TỪ TẤT CẢ PHÒNG KHÁM NẾU PHÒNG KHÁM GẦN NHẤT KHÔNG CÓ
+# MEDICAL BOOKING SYSTEM - FIREBASE + SMTP + OPENSTREETMAP
+# SỬ DỤNG FILE CSV CÓ SẴN: clinics.csv, doctor.csv, appointments.csv
+# THÊM NGÀY SINH VÀ SỐ ĐIỆN THOẠI
+# GỬI EMAIL HTML ĐẸP MẮT
 
 import os
 import csv
@@ -43,89 +45,14 @@ DATA_DIR = os.path.join(BASE_DIR, 'data')
 os.makedirs(DATA_DIR, exist_ok=True)
 
 CLINICS_CSV = os.path.join(DATA_DIR, 'clinics.csv')
-DOCTORS_CSV = os.path.join(DATA_DIR, 'doctors.csv')
+DOCTOR_CSV = os.path.join(DATA_DIR, 'doctor.csv')
 APPOINTMENTS_CSV = os.path.join(DATA_DIR, 'appointments.csv')
-
-# ========== TẠO FILE CSV MẪU (8 PHÒNG KHÁM, 30 BÁC SĨ) ==========
-def init_sample_csv():
-    if not os.path.exists(CLINICS_CSV):
-        clinics = [
-            ['clinic_id','name','address','lat','lon','phone','working_hours'],
-            ['C01','PKĐK Quang Trung','123 Quang Trung, Ha Dong, Ha Noi','20.9714','105.7642','0243356789','07:00-19:00'],
-            ['C02','PKĐK Ha Dong','45 Nguyen Van Loc, Ha Dong, Ha Noi','20.9725','105.7635','0243388776','07:30-20:00'],
-            ['C03','PK Tai Mui Hong','78 Le Loi, Ha Dong, Ha Noi','20.9698','105.7660','0243344556','08:00-17:00'],
-            ['C04','PK Nhi Dong','12 Tran Phu, Ha Dong, Ha Noi','20.9732','105.7618','0243377889','07:00-18:30'],
-            ['C05','PK Phu San','56 Le Trong Tan, Ha Dong, Ha Noi','20.9701','105.7675','0243399001','08:30-20:30'],
-            ['C06','PK Da Khoa Xa La','234 Xa La, Ha Dong, Ha Noi','20.9690','105.7690','0243123456','07:00-19:00'],
-            ['C07','PK Yen Nghia','15 Yen Nghia, Ha Dong, Ha Noi','20.9705','105.7610','0243654321','08:00-18:00'],
-            ['C08','PK Van Quan','89 Van Quan, Ha Dong, Ha Noi','20.9740','105.7645','0243789012','07:30-20:00']
-        ]
-        with open(CLINICS_CSV, 'w', newline='', encoding='utf-8') as f:
-            writer = csv.writer(f)
-            writer.writerows(clinics)
-        print("✅ Đã tạo clinics.csv với 8 phòng khám")
-
-    if not os.path.exists(DOCTORS_CSV):
-        doctors = [
-            # Nội tổng quát (C01, C06)
-            ['D01','Nguyen Van An','Noi tong quat','C01','07:00-12:00|13:00-17:00','sot|ho|dau bung|met moi|dau dau|chan an|kho tieu|chong mat'],
-            ['D11','Nguyen Van Minh','Noi tong quat','C01','07:00-12:00|13:00-17:00','dau bung|non|buon non|kho tieu|dao bong|soi mat|viem da day|loet da day'],
-            ['D21','Pham Thi Ngoc','Noi tong quat','C06','07:00-12:00|13:00-17:00','sot|ho|dau bung|tieu chay|met moi|chan an|soi than|viem than'],
-            # Sản phụ khoa (C05, C06)
-            ['D02','Tran Thi Bich','San phu khoa','C05','08:00-12:00|14:00-17:30','thai san|kinh nguyet|viem nhiem|dau bung duoi|ra mau|vo sinh|u xo tu cung'],
-            ['D12','Tran Thi Lan','San phu khoa','C05','08:00-12:00|14:00-17:30','thai san|ra mau|dau bung duoi|roi loan kinh nguyet|vo sinh|u xo tu cung|nang buong trung|viem vung chau'],
-            ['D22','Tran Van Nam','San phu khoa','C06','08:00-12:00|14:00-17:30','u xo|nang buong trung|viem vung chau|khi hu|ngua vung kin|kinh nguyet khong deu|dau bung duoi'],
-            # Nhi khoa (C04, C06)
-            ['D03','Le Van Cuong','Nhi khoa','C04','07:30-11:30|13:30-16:30','tre em|sot cao|ho dai ngay|tieu chay|non|sot xuat huyet|thuy dau|soi'],
-            ['D13','Pham Van Hung','Nhi khoa','C04','07:30-11:30|13:30-16:30','sot cao|ho|kho tho|viem phoi|tiep xuc|tay chan mieng|ho ga|thuy dau|soi'],
-            ['D23','Nguyen Thi Quynh','Nhi khoa','C06','07:30-11:30|13:30-16:30','sot xuat huyet|tay chan mieng|ho ga|thuy dau|soi|sot cao|ho dai ngay|tieu chay'],
-            # Da liễu (C01, C06)
-            ['D04','Pham Thi Dung','Da lieu','C01','08:30-12:30|13:30-17:30','phat ban|ngua|mun trung ca|vim lang|nam da|cham|vay nen|mun coc'],
-            ['D14','Nguyen Thi Huong','Da lieu','C01','08:30-12:30|13:30-17:30','vay nen|mun|lang den|seo|rung toc|cham|nam chan|hoi nach|mun coc'],
-            ['D24','Le Van Thanh','Da lieu','C06','08:30-12:30|13:30-17:30','cham|vay nen|mun coc|nam chan|hoi nach|phat ban|ngua|mun trung ca'],
-            # Tai Mũi Họng (C03, C06)
-            ['D05','Hoang Van Em','Tai Mui Hong','C03','08:00-12:00|13:00-17:00','viem hong|nghet mui|dau tai|chay nuoc mui|ho khan|viem xoang|di ung|mat tieng'],
-            ['D15','Le Van Tai','Tai Mui Hong','C03','08:00-12:00|13:00-17:00','viem xoang|di ung|nghet mui|mat mui|chay mau cam|viem thanh quan|mat tieng|ho ra mau'],
-            ['D25','Hoang Thi Mai','Tai Mui Hong','C06','08:00-12:00|13:00-17:00','viem thanh quan|mat tieng|ho ra mau|hong co di vat|khan tieng|viem hong|nghet mui|dau tai'],
-            # Nội tim mạch (C02, C06)
-            ['D06','Nguyen Thi Phuong','Noi tim mach','C02','07:30-11:30|14:00-18:00','tim dap nhanh|tuc nguc|kho tho|huyet ap cao|met moi|nhoi mau co tim|suy tim|rung nhi'],
-            ['D16','Tran Van Phuoc','Noi tim mach','C02','07:30-11:30|14:00-18:00','nhoi mau co tim|suy tim|rung nhi|nhip tim cham|phu chan|huyet ap thap|thieu mau'],
-            ['D26','Nguyen Van Tuan','Noi tim mach','C06','07:30-11:30|14:00-18:00','dau nguc|kho tho|huyet ap thap|thieu mau|suy tim|tim dap nhanh|tuc nguc|met moi'],
-            # Chỉnh hình (C05, C06)
-            ['D07','Trinh Van Giap','Chinh hinh','C05','09:00-12:00|14:00-18:00','dau xuong|trat khop|te bao|gay xuong|thoat vi dia dem|dau lung|dau co'],
-            ['D17','Nguyen Thi Hoa','Chinh hinh','C05','09:00-12:00|14:00-18:00','dau lung|dau co|dau khop|te chat|bien dang cot song|gay chan|gay tay|trat chan'],
-            ['D27','Tran Thi Thu','Chinh hinh','C06','09:00-12:00|14:00-18:00','gay chan|gay tay|trat chan|bong gan|gay xuong suon|dau xuong|trat khop|te bao'],
-            # Mắt (C03, C06)
-            ['D08','Bui Thi Hanh','Mat','C03','08:00-12:00|13:30-17:00','mo mat|nhin mo|dau mat|can thi|vien thi|loan thi|dau mat do|chay nuoc mat|tang nhan ap'],
-            ['D18','Le Van Khanh','Mat','C03','08:00-12:00|13:30-17:00','dau mat do|chay nuoc mat|mong thit|quang hong|tang nhan ap|can thi nang|nhuoc thi|lac mat'],
-            ['D28','Pham Van Long','Mat','C06','08:00-12:00|13:30-17:00','can thi nang|nhuoc thi|lac mat|sung mi|chap|mo mat|nhin mo|dau mat'],
-            # Răng Hàm Mặt (C02, C06)
-            ['D09','Vu Van I','Rang Ham Mat','C02','07:30-11:30|13:00-16:30','dau rang|sang lung|chay mau|hoi mieng|rung rang|sau rang|nho rang|nieng rang'],
-            ['D19','Tran Thi Nhung','Rang Ham Mat','C02','07:30-11:30|13:00-16:30','sau rang|nho rang|nieng rang|tram rang|lay tuy|sau rang ham|mat rang|chinh nha'],
-            ['D29','Nguyen Thi Van','Rang Ham Mat','C06','07:30-11:30|13:00-16:30','sau rang ham|mat rang|chinh nha|nho rang khon|viem nuou|dau rang|sang lung|chay mau'],
-            # Dinh dưỡng (C04, C06)
-            ['D10','Ly Thi Kieu','Dinh duong','C04','08:30-12:30|13:30-17:30','sut can|bieng an|tieu duong|beo phi|tiep thu kem|thieu nang|thieu vitamin|thieu sat'],
-            ['D20','Nguyen Van Phong','Dinh duong','C04','08:30-12:30|13:30-17:30','thieu nang|chan an|sut can|danh rang|rung toc|suy dinh duong|thieu vitamin|thieu sat'],
-            ['D30','Le Van Quang','Dinh duong','C06','08:30-12:30|13:30-17:30','suy dinh duong|thieu vitamin|thieu sat|phuc hoi sau benh|an kiem|sut can|bieng an|tieu duong']
-        ]
-        with open(DOCTORS_CSV, 'w', newline='', encoding='utf-8') as f:
-            writer = csv.writer(f)
-            writer.writerows(doctors)
-        print("✅ Đã tạo doctors.csv với 30 bác sĩ, phân bố đều 8 phòng khám")
-
-    if not os.path.exists(APPOINTMENTS_CSV):
-        with open(APPOINTMENTS_CSV, 'w', newline='', encoding='utf-8') as f:
-            writer = csv.writer(f)
-            writer.writerow(['appt_id','patient_name','patient_email','doctor_id','clinic_id','date','time_slot','symptom','status','created_at'])
-        print("✅ Đã tạo appointments.csv")
-
-init_sample_csv()
 
 # ========== ĐỌC DỮ LIỆU CSV ==========
 def read_csv(filename):
     data = []
     if not os.path.exists(filename):
-        print(f"⚠️ File không tồn tại: {filename}")
+        print(f"❌ File không tồn tại: {filename}")
         return data
     with open(filename, 'r', encoding='utf-8') as f:
         reader = csv.DictReader(f)
@@ -155,12 +82,25 @@ def read_csv(filename):
     return data
 
 clinics_data = read_csv(CLINICS_CSV)
-doctors_data = read_csv(DOCTORS_CSV)
+doctors_data = read_csv(DOCTOR_CSV)
 appointments_data = read_csv(APPOINTMENTS_CSV)
 
 print(f"📂 Đọc được {len(clinics_data)} phòng khám")
 print(f"📂 Đọc được {len(doctors_data)} bác sĩ")
 print(f"📂 Đọc được {len(appointments_data)} lịch hẹn")
+
+# ========== TẠO DỮ LIỆU MẪU TẠM NẾU KHÔNG CÓ FILE ==========
+if not clinics_data:
+    clinics_data = [
+        {'clinic_id': 'C01', 'name': 'Phòng Khám Đa Khoa Quang Trung', 'address': '123 Quang Trung, Hà Đông', 'lat': 20.9714, 'lon': 105.7642, 'phone': '0243356789', 'working_hours': '07:00-19:00'}
+    ]
+    print("⚠️ Tạo dữ liệu mẫu clinics_data tạm thời.")
+
+if not doctors_data:
+    doctors_data = [
+        {'doctor_id': 'D01', 'name': 'Nguyễn Văn An', 'specialty': 'Nội tổng quát', 'clinic_id': 'C01', 'available_hours': '07:00-12:00|13:00-17:00', 'symptoms': 'sốt|ho|đau bụng'}
+    ]
+    print("⚠️ Tạo dữ liệu mẫu doctors_data tạm thời.")
 
 # ========== HÀM TÍNH KHOẢNG CÁCH ==========
 def haversine(lat1, lon1, lat2, lon2):
@@ -183,21 +123,13 @@ def find_nearest_clinic(user_lat, user_lon):
     return nearest, min_dist
 
 def find_doctors_by_symptom(symptom, clinic_id=None):
-    # Lọc theo triệu chứng
     matched = []
     for doctor in doctors_data:
         if not doctor.get('symptoms'):
             continue
         if symptom in doctor['symptoms'].split('|'):
-            matched.append(doctor)
-    # Nếu có clinic_id, ưu tiên bác sĩ ở clinic đó
-    if clinic_id:
-        clinic_matched = [d for d in matched if d.get('clinic_id') == clinic_id]
-        if clinic_matched:
-            return clinic_matched  # có bác sĩ ở phòng khám gần nhất
-        else:
-            # Không có bác sĩ ở phòng khám gần nhất, trả về tất cả (có kèm thông báo)
-            return matched
+            if clinic_id is None or doctor.get('clinic_id') == clinic_id:
+                matched.append(doctor)
     return matched
 
 def check_conflict(doctor_id, date, time_slot):
@@ -220,18 +152,156 @@ def suggest_alternatives(doctor_id, date, available_hours):
                 slots.append(slot)
     return slots[:5]
 
-# ========== GỬI EMAIL QUA SMTP ==========
-def send_email_smtp(to, subject, body):
+# ========== GỬI EMAIL HTML ==========
+def build_appointment_email(patient_name, patient_email, patient_phone, patient_dob,
+                            doctor_name, clinic_name, date, time_slot, symptom):
+    """Tạo nội dung email HTML đẹp mắt"""
+    return f"""
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Xác nhận đặt lịch khám</title>
+        <style>
+            body {{
+                font-family: Arial, sans-serif;
+                background-color: #f4f7fc;
+                margin: 0;
+                padding: 20px;
+            }}
+            .container {{
+                max-width: 600px;
+                margin: 0 auto;
+                background: #ffffff;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                overflow: hidden;
+            }}
+            .header {{
+                background: linear-gradient(135deg, #0d6efd, #0a58ca);
+                color: white;
+                padding: 30px 20px;
+                text-align: center;
+            }}
+            .header h1 {{
+                margin: 0;
+                font-size: 24px;
+                font-weight: 600;
+            }}
+            .header p {{
+                margin: 5px 0 0;
+                opacity: 0.9;
+            }}
+            .content {{
+                padding: 30px 25px;
+            }}
+            .content h2 {{
+                color: #0d6efd;
+                font-size: 20px;
+                margin-top: 0;
+                border-bottom: 2px solid #e9ecef;
+                padding-bottom: 10px;
+            }}
+            .info-grid {{
+                display: grid;
+                grid-template-columns: 1fr 2fr;
+                gap: 10px 20px;
+                margin: 20px 0;
+            }}
+            .info-grid .label {{
+                font-weight: 600;
+                color: #495057;
+            }}
+            .info-grid .value {{
+                color: #212529;
+            }}
+            .highlight {{
+                background: #e8f5e9;
+                border-left: 4px solid #198754;
+                padding: 12px 15px;
+                border-radius: 6px;
+                margin: 20px 0;
+            }}
+            .footer {{
+                background: #f8f9fa;
+                padding: 15px 25px;
+                text-align: center;
+                color: #6c757d;
+                font-size: 13px;
+                border-top: 1px solid #e9ecef;
+            }}
+            .footer a {{
+                color: #0d6efd;
+                text-decoration: none;
+            }}
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>🏥 XÁC NHẬN ĐẶT LỊCH KHÁM</h1>
+                <p>Cảm ơn bạn đã tin tưởng sử dụng dịch vụ của chúng tôi</p>
+            </div>
+            <div class="content">
+                <h2>📋 Thông tin lịch hẹn</h2>
+                <div class="info-grid">
+                    <span class="label">Họ tên:</span>
+                    <span class="value">{patient_name}</span>
+                    <span class="label">Email:</span>
+                    <span class="value">{patient_email}</span>
+                    <span class="label">Số điện thoại:</span>
+                    <span class="value">{patient_phone}</span>
+                    <span class="label">Ngày sinh:</span>
+                    <span class="value">{patient_dob if patient_dob else 'Chưa cập nhật'}</span>
+                    <span class="label">Phòng khám:</span>
+                    <span class="value"><strong>{clinic_name}</strong></span>
+                    <span class="label">Bác sĩ:</span>
+                    <span class="value">{doctor_name}</span>
+                    <span class="label">Ngày khám:</span>
+                    <span class="value">{date}</span>
+                    <span class="label">Giờ khám:</span>
+                    <span class="value">{time_slot}</span>
+                    <span class="label">Triệu chứng:</span>
+                    <span class="value">{symptom}</span>
+                </div>
+                <div class="highlight">
+                    <strong>📌 Lưu ý:</strong> Vui lòng đến đúng giờ và mang theo giấy tờ tùy thân.
+                    Nếu cần thay đổi, vui lòng liên hệ phòng khám ít nhất 24 giờ trước.
+                </div>
+            </div>
+            <div class="footer">
+                <p>© 2026 Hệ thống đặt lịch khám sức khỏe trực tuyến</p>
+                <p>Mọi thắc mắc xin liên hệ: <a href="mailto:{EMAIL_SENDER}">{EMAIL_SENDER}</a></p>
+                <p>Email này được gửi tự động, vui lòng không trả lời.</p>
+            </div>
+        </div>
+    </body>
+    </html>
+    """
+
+def send_email_smtp(to, subject, html_body):
+    """Gửi email với nội dung HTML đẹp mắt"""
     try:
-        msg = MIMEMultipart()
+        msg = MIMEMultipart('alternative')
         msg['From'] = EMAIL_SENDER
         msg['To'] = to
         msg['Subject'] = subject
-        msg.attach(MIMEText(body, 'plain', 'utf-8'))
+
+        # Plain text dự phòng
+        plain_text = "Xem email này với trình duyệt hỗ trợ HTML."
+        part_plain = MIMEText(plain_text, 'plain', 'utf-8')
+        msg.attach(part_plain)
+
+        # HTML
+        part_html = MIMEText(html_body, 'html', 'utf-8')
+        msg.attach(part_html)
+
         with smtplib.SMTP_SSL(SMTP_SERVER, SMTP_PORT) as server:
             server.login(EMAIL_SENDER, EMAIL_PASSWORD)
             server.sendmail(EMAIL_SENDER, to, msg.as_string())
-        print(f"✅ Đã gửi email đến: {to}")
+
+        print(f"✅ Đã gửi email HTML đến: {to}")
         return True
     except Exception as e:
         print(f"❌ Lỗi gửi email: {e}")
@@ -271,7 +341,10 @@ def sync_doctors_to_firestore():
             print(f"⚠️ Lỗi sync doctor: {e}")
 
 def sync_appointment_to_firestore(appt_data):
-    appointment_fields = ['appt_id','patient_name','patient_email','doctor_id','clinic_id','date','time_slot','symptom','status','created_at']
+    appointment_fields = [
+        'appt_id','patient_name','patient_email','patient_dob','patient_phone',
+        'doctor_id','clinic_id','date','time_slot','symptom','status','created_at'
+    ]
     clean_appt = {}
     for field in appointment_fields:
         clean_appt[field] = appt_data.get(field, '')
@@ -335,7 +408,7 @@ HTML_TEMPLATE = '''
 <body>
 <div class="container">
     <div class="card">
-        <h1 class="text-center mb-2">🏥 Đặt lịch kham sức khoe trực tuyến</h1>
+        <h1 class="text-center mb-2">🏥 Đặt lịch khám sức khỏe trực tuyến</h1>
         <p class="text-center text-muted">Hệ thống phòng khám khu vực Hà Đông, Hà Nội</p>
 
         <div class="step-indicator">
@@ -379,26 +452,27 @@ HTML_TEMPLATE = '''
                 <div class="col-md-6">
                     <label>Triệu chứng của bạn</label>
                     <select class="form-select" id="symptomSelect" onchange="filterDoctors()">
-                        <option value="sot">Sốt</option>
+                        <option value="sốt">Sốt</option>
                         <option value="ho">Ho</option>
-                        <option value="dau bung">Đau bụng</option>
-                        <option value="thai san">Thai sản</option>
-                        <option value="tre em">Trẻ em</option>
-                        <option value="phat ban">Phát ban</option>
-                        <option value="nghet mui">Nghẹt mũi</option>
-                        <option value="tim dap nhanh">Tim đập nhanh</option>
-                        <option value="dau xuong">Đau xương</option>
-                        <option value="mo mat">Mờ mắt</option>
-                        <option value="dau rang">Đau răng</option>
-                        <option value="sut can">Sụt cân</option>
-                        <option value="met moi">Mệt mỏi</option>
-                        <option value="chong mat">Chóng mặt</option>
-                        <option value="tieu chay">Tiêu chảy</option>
-                        <option value="huyet ap cao">Huyết áp cao</option>
-                        <option value="tuc nguc">Tức ngực</option>
-                        <option value="kho tho">Khó thở</option>
-                        <option value="dau lung">Đau lưng</option>
-                        <option value="dau khop">Đau khớp</option>
+                        <option value="đau bụng">Đau bụng</option>
+                        <option value="thai sản">Thai sản</option>
+                        <option value="trẻ em">Trẻ em</option>
+                        <option value="phát ban">Phát ban</option>
+                        <option value="nghẹt mũi">Nghẹt mũi</option>
+                        <option value="tim đập nhanh">Tim đập nhanh</option>
+                        <option value="đau xương">Đau xương</option>
+                        <option value="mờ mắt">Mờ mắt</option>
+                        <option value="đau răng">Đau răng</option>
+                        <option value="sụt cân">Sụt cân</option>
+                        <option value="mệt mỏi">Mệt mỏi</option>
+                        <option value="chóng mặt">Chóng mặt</option>
+                        <option value="tiêu chảy">Tiêu chảy</option>
+                        <option value="huyết áp cao">Huyết áp cao</option>
+                        <option value="tức ngực">Tức ngực</option>
+                        <option value="khó thở">Khó thở</option>
+                        <option value="đau lưng">Đau lưng</option>
+                        <option value="đau khớp">Đau khớp</option>
+                        <option value="răng hàm mặt">Răng hàm mặt</option>
                     </select>
                 </div>
                 <div class="col-md-6">
@@ -450,6 +524,16 @@ HTML_TEMPLATE = '''
                 <div class="col-md-6">
                     <label>Email (nhận nhắc lịch)</label>
                     <input class="form-control" id="patientEmail" placeholder="example@gmail.com" type="email">
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-md-6">
+                    <label>Ngày sinh</label>
+                    <input class="form-control" id="patientDob" type="date">
+                </div>
+                <div class="col-md-6">
+                    <label>Số điện thoại</label>
+                    <input class="form-control" id="patientPhone" placeholder="0987654321" type="tel">
                 </div>
             </div>
             <div id="summaryInfo" class="alert alert-info mt-3"></div>
@@ -585,7 +669,6 @@ HTML_TEMPLATE = '''
                     document.getElementById('clinicNote').innerHTML = '';
                     return;
                 }
-                // Kiểm tra nếu không có bác sĩ ở phòng khám gần nhất
                 const nearClinicId = selectedClinic ? selectedClinic.clinic_id : '';
                 const hasNear = data.some(d => d.clinic_id === nearClinicId);
                 if (nearClinicId && !hasNear) {
@@ -598,7 +681,6 @@ HTML_TEMPLATE = '''
                 data.forEach(d => {
                     const opt = document.createElement('option');
                     opt.value = d.doctor_id;
-                    // Hiển thị thêm tên phòng khám
                     const clinicName = getClinicName(d.clinic_id);
                     opt.text = `${d.name} - ${d.specialty} (${clinicName})`;
                     sel.appendChild(opt);
@@ -613,8 +695,6 @@ HTML_TEMPLATE = '''
     }
 
     function getClinicName(clinicId) {
-        // Lấy tên phòng khám từ dữ liệu đã có (gọi API hoặc sử dụng danh sách clinics đã load)
-        // Ở đây dùng map đơn giản
         const clinicMap = {
             'C01': 'Quang Trung',
             'C02': 'Hà Đông',
@@ -694,6 +774,9 @@ HTML_TEMPLATE = '''
     function confirmBooking() {
         const patientName = document.getElementById('patientName').value.trim();
         const patientEmail = document.getElementById('patientEmail').value.trim();
+        const patientDob = document.getElementById('patientDob').value;
+        const patientPhone = document.getElementById('patientPhone').value.trim();
+
         if(!patientName) {
             document.getElementById('bookingResult').innerHTML = `<div class="alert alert-danger">Vui lòng nhập họ tên</div>`;
             return;
@@ -702,14 +785,22 @@ HTML_TEMPLATE = '''
             document.getElementById('bookingResult').innerHTML = `<div class="alert alert-danger">Vui lòng nhập email hợp lệ</div>`;
             return;
         }
+        if(!patientPhone || patientPhone.length < 10) {
+            document.getElementById('bookingResult').innerHTML = `<div class="alert alert-danger">Vui lòng nhập số điện thoại hợp lệ (ít nhất 10 số)</div>`;
+            return;
+        }
+
         const data = {
             patient_name: patientName,
             patient_email: patientEmail,
+            patient_dob: patientDob,
+            patient_phone: patientPhone,
             doctor_id: document.getElementById('doctorSelect').value,
             date: document.getElementById('dateInput').value,
             time_slot: document.getElementById('timeSlotSelect').value,
             symptom: document.getElementById('symptomSelect').value
         };
+
         document.getElementById('bookingResult').innerHTML = `<div class="alert alert-info">⏳ Đang xử lý...</div>`;
         showLoading(true);
         fetch('/api/book', {
@@ -735,6 +826,8 @@ HTML_TEMPLATE = '''
                 `;
                 document.getElementById('patientName').value = '';
                 document.getElementById('patientEmail').value = '';
+                document.getElementById('patientDob').value = '';
+                document.getElementById('patientPhone').value = '';
             } else {
                 document.getElementById('bookingResult').innerHTML = `<div class="error-card">❌ Lỗi: ${data.error}</div>`;
             }
@@ -769,7 +862,7 @@ def api_nearest():
 
 @app.route('/api/doctors')
 def api_doctors():
-    symptom = request.args.get('symptom', 'sot')
+    symptom = request.args.get('symptom', 'sốt')
     clinic_id = request.args.get('clinic_id')
     doctors = find_doctors_by_symptom(symptom, clinic_id)
     return jsonify(doctors)
@@ -794,12 +887,14 @@ def api_book():
         data = request.json
         patient_name = data.get('patient_name')
         patient_email = data.get('patient_email')
+        patient_dob = data.get('patient_dob', '')
+        patient_phone = data.get('patient_phone', '')
         doctor_id = data.get('doctor_id')
         date = data.get('date')
         time_slot = data.get('time_slot')
         symptom = data.get('symptom')
 
-        if not all([patient_name, patient_email, doctor_id, date, time_slot]):
+        if not all([patient_name, patient_email, patient_phone, doctor_id, date, time_slot]):
             return jsonify({'success': False, 'error': 'Thiếu thông tin bắt buộc'})
 
         if check_conflict(doctor_id, date, time_slot):
@@ -816,6 +911,8 @@ def api_book():
             'appt_id': appt_id,
             'patient_name': patient_name,
             'patient_email': patient_email,
+            'patient_dob': patient_dob,
+            'patient_phone': patient_phone,
             'doctor_id': doctor_id,
             'clinic_id': clinic_id,
             'date': date,
@@ -834,16 +931,18 @@ def api_book():
             doctor_name = doctor.get('name', 'Bác sĩ')
             
             subject = f"Nhắc lịch khám - {date} {time_slot}"
-            body = f"""Xin chào {patient_name},
-
-Bạn đã đặt lịch khám tại {clinic_name} với bác sĩ {doctor_name} vào lúc {time_slot} ngày {date}.
-
-Triệu chứng: {symptom}
-
-Vui lòng đến đúng giờ.
-
-Trân trọng."""
-            if send_email_smtp(patient_email, subject, body):
+            html_body = build_appointment_email(
+                patient_name=patient_name,
+                patient_email=patient_email,
+                patient_phone=patient_phone,
+                patient_dob=patient_dob,
+                doctor_name=doctor_name,
+                clinic_name=clinic_name,
+                date=date,
+                time_slot=time_slot,
+                symptom=symptom
+            )
+            if send_email_smtp(patient_email, subject, html_body):
                 email_status = "Đã gửi thành công"
             else:
                 email_status = "Gửi thất bại"
@@ -878,8 +977,9 @@ if __name__ == '__main__':
     
     print("=" * 50)
     print("🌐 Mở trình duyệt: http://localhost:5000")
-    print("✅ 8 phòng khám - 30 bác sĩ - đa dạng triệu chứng")
-    print("✅ Kéo thả marker - hiển thị bác sĩ từ tất cả phòng khám nếu cần")
+    print("✅ Sử dụng file clinics.csv và doctor.csv có sẵn")
+    print("✅ Kéo thả marker trên bản đồ")
+    print("✅ Email HTML đẹp mắt")
     print("=" * 50)
     
     app.run(debug=True, host='0.0.0.0', port=5000)
